@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Student Performance Prediction System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold tracking-tight mb-1">Teacher / Admin Dashboard</h2>
+        <p class="text-muted fs-7 mb-0">Database & Student Management Overview</p>
+    </div>
+</div>
+
+<!-- Summary Metrics Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-primary shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Total Students</div>
+            <div class="fs-2 fw-bold my-1">{{ total_students }}</div>
+            <div class="fs-8 opacity-75">Registered in system</div>
+            <i class="fa-solid fa-user-graduate metric-icon"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-success shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Good Standing</div>
+            <div class="fs-2 fw-bold my-1">{{ good_count }}</div>
+            <div class="fs-8 opacity-75">Predicted Good</div>
+            <i class="fa-solid fa-circle-check metric-icon"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-warning shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Average Standing</div>
+            <div class="fs-2 fw-bold my-1">{{ avg_count }}</div>
+            <div class="fs-8 opacity-75">Predicted Average</div>
+            <i class="fa-solid fa-triangle-exclamation metric-icon"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-danger shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Poor / At Risk</div>
+            <div class="fs-2 fw-bold my-1">{{ poor_count }}</div>
+            <div class="fs-8 opacity-75">Predicted Poor</div>
+            <i class="fa-solid fa-circle-xmark metric-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Student Records Table -->
+<div class="custom-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="fa-solid fa-database text-primary me-2"></i>Student Records Database</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle">
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Course & Semester</th>
+                    <th>Attendance</th>
+                    <th>Prev Exam</th>
+                    <th>GPA</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="fw-semibold">{{ student.roll_number }}</td>
+                    <td>{{ student.student_name }}</td>
+                    <td>{{ student.course }} ({{ student.semester }})</td>
+                    <td>{% if student.attendance is not none %}{{ student.attendance }}%{% else %}N/A{% endif %}</td>
+                    <td>{% if student.previous_exam is not none %}{{ student.previous_exam }}{% else %}N/A{% endif %}</td>
+                    <td><span class="badge bg-light text-dark border">{% if student.previous_gpa is not none %}{{ student.previous_gpa }}{% else %}N/A{% endif %}</span></td>
+                    <td>
+                        {% if student.prediction == 'Good' %}
+                            <span class="badge badge-good px-3 py-1 rounded-pill"><i class="fa-solid fa-circle-check me-1"></i> Good</span>
+                        {% elif student.prediction == 'Average' %}
+                            <span class="badge badge-average px-3 py-1 rounded-pill"><i class="fa-solid fa-triangle-exclamation me-1"></i> Average</span>
+                        {% elif student.prediction == 'Poor' %}
+                            <span class="badge badge-poor px-3 py-1 rounded-pill"><i class="fa-solid fa-circle-xmark me-1"></i> Poor</span>
+                        {% else %}
+                            <span class="badge badge-pending px-3 py-1 rounded-pill"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">No student records found in database.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+    "feature_order": [
+        "attendance",
+        "previous_exam",
+        "assignment",
+        "study_hours",
+        "internal_assessment",
+        "participation",
+        "previous_gpa"
+    ],
+    "target_classes": [
+        "Average",
+        "Good",
+        "Poor"
+    ],
+    "random_state": 42,
+    "model_type": "DecisionTreeClassifier",
+    "max_depth": 5,
+    "disclaimer": "Academic prototype model for semester project evaluation. Not for clinical or high-stakes decision making."
+}

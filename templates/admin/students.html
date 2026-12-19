@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Students - Student Performance Prediction System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold tracking-tight mb-1">Manage Students</h2>
+        <p class="text-muted fs-7 mb-0">View, add, edit, and enter academic performance metrics</p>
+    </div>
+    <a href="{{ url_for('add_student') }}" class="btn btn-primary rounded-3">
+        <i class="fa-solid fa-user-plus me-1"></i> Add New Student
+    </a>
+</div>
+
+<div class="custom-card p-4">
+    <div class="table-responsive">
+        <table class="table custom-table align-middle">
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Course & Semester</th>
+                    <th>Attendance</th>
+                    <th>Prev Exam</th>
+                    <th>GPA</th>
+                    <th>Prediction</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="fw-semibold">{{ student.roll_number }}</td>
+                    <td>{{ student.student_name }}</td>
+                    <td>{{ student.course }} ({{ student.semester }})</td>
+                    <td>{% if student.attendance is not none %}{{ student.attendance }}%{% else %}N/A{% endif %}</td>
+                    <td>{% if student.previous_exam is not none %}{{ student.previous_exam }}{% else %}N/A{% endif %}</td>
+                    <td><span class="badge bg-light text-dark border">{% if student.previous_gpa is not none %}{{ student.previous_gpa }}{% else %}N/A{% endif %}</span></td>
+                    <td>
+                        {% if student.prediction == 'Good' %}
+                            <span class="badge badge-good px-3 py-1 rounded-pill"><i class="fa-solid fa-circle-check me-1"></i> Good</span>
+                        {% elif student.prediction == 'Average' %}
+                            <span class="badge badge-average px-3 py-1 rounded-pill"><i class="fa-solid fa-triangle-exclamation me-1"></i> Average</span>
+                        {% elif student.prediction == 'Poor' %}
+                            <span class="badge badge-poor px-3 py-1 rounded-pill"><i class="fa-solid fa-circle-xmark me-1"></i> Poor</span>
+                        {% else %}
+                            <span class="badge badge-pending px-3 py-1 rounded-pill"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('enter_performance', student_id=student.student_id) }}" class="btn btn-sm btn-outline-primary" title="Enter Academic Data & Predict">
+                                <i class="fa-solid fa-calculator me-1"></i> Data & Predict
+                            </a>
+                            <a href="{{ url_for('edit_student', student_id=student.student_id) }}" class="btn btn-sm btn-light" title="Edit Profile">
+                                <i class="fa-solid fa-pen text-secondary"></i>
+                            </a>
+                            <form method="POST" action="{{ url_for('delete_student_route', student_id=student.student_id) }}" class="d-inline" onsubmit="return confirm('Delete student {{ student.student_name }}?');">
+                                <button type="submit" class="btn btn-sm btn-light text-danger" title="Delete Student">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">No student records found in system.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

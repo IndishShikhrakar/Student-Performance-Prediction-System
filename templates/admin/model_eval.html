@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Model Evaluation - Student Performance Prediction System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold tracking-tight mb-1"><i class="fa-solid fa-brain text-primary me-2"></i>Decision Tree Model Evaluation</h2>
+        <p class="text-muted fs-7 mb-0">Empirical metrics calculated on held-out test dataset ({{ eval_metrics.test_set_size }} test samples)</p>
+    </div>
+    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+        <i class="fa-solid fa-tree me-1"></i> Decision Tree Classifier
+    </span>
+</div>
+
+<!-- Overall Metric Cards -->
+<div class="row g-3 mb-4">
+    {% set overall = eval_metrics.overall_metrics %}
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-primary shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Accuracy</div>
+            <div class="fs-2 fw-bold my-1">{{ overall.accuracy_percentage }}%</div>
+            <div class="fs-8 opacity-75">Overall test accuracy</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-success shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Macro Precision</div>
+            <div class="fs-2 fw-bold my-1">{{ overall.macro_precision_percentage }}%</div>
+            <div class="fs-8 opacity-75">Unweighted class avg</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-warning shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Macro Recall</div>
+            <div class="fs-2 fw-bold my-1">{{ overall.macro_recall_percentage }}%</div>
+            <div class="fs-8 opacity-75">Unweighted class avg</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="metric-card bg-grad-danger shadow-sm">
+            <div class="fs-7 text-uppercase tracking-wider opacity-75">Macro F1-Score</div>
+            <div class="fs-2 fw-bold my-1">{{ overall.macro_f1_percentage }}%</div>
+            <div class="fs-8 opacity-75">Harmonic mean precision/recall</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Per-Class Metrics -->
+    <div class="col-lg-6">
+        <div class="custom-card p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-list-check text-primary me-2"></i>Per-Class Metrics</h5>
+            <div class="table-responsive">
+                <table class="table custom-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Class Category</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cls, m in eval_metrics.per_class_metrics.items() %}
+                        <tr>
+                            <td class="fw-semibold">{{ cls }}</td>
+                            <td>{{ (m.precision * 100)|round(2) }}%</td>
+                            <td>{{ (m.recall * 100)|round(2) }}%</td>
+                            <td>{{ (m.f1_score * 100)|round(2) }}%</td>
+                            <td><span class="badge bg-light text-dark border">{{ m.support }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confusion Matrix -->
+    <div class="col-lg-6">
+        <div class="custom-card p-4 h-100">
+            <h5 class="fw-bold mb-1"><i class="fa-solid fa-table-cells text-primary me-2"></i>Confusion Matrix</h5>
+            <p class="text-muted fs-8 mb-3">Actual True Labels vs Predicted Model Labels</p>
+
+            {% set cm = eval_metrics.confusion_matrix %}
+            <div class="table-responsive text-center">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="fs-8 text-uppercase">True \ Pred</th>
+                            {% for col in cm.labels %}
+                            <th class="fs-8 text-uppercase">Pred {{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row_label, row in zip(cm.labels, cm.matrix) %}
+                        {% set outer_index = loop.index0 %}
+                        <tr>
+                            <th class="table-light fs-8 text-uppercase">True {{ row_label }}</th>
+                            {% for val in row %}
+                            <td class="fw-bold {% if loop.index0 == outer_index %}bg-success-subtle text-success{% else %}bg-light text-muted{% endif %} fs-5">
+                                {{ val }}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

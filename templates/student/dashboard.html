@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Performance Prediction System{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold tracking-tight mb-1">Welcome, {{ student.student_name }}</h2>
+    <p class="text-muted fs-7 mb-0">Roll Number: <strong>{{ student.roll_number }}</strong> | Course: {{ student.course }} | {{ student.semester }}</p>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Personal Academic Metrics -->
+    <div class="col-lg-8">
+        <div class="custom-card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-graduation-cap text-primary me-2"></i>Academic Record</h5>
+            
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Attendance</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.attendance is not none %}{{ student.attendance }}%{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Previous Exam</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.previous_exam is not none %}{{ student.previous_exam }} / 100{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Assignment Marks</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.assignment is not none %}{{ student.assignment }} / 100{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Study Hours/Week</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.study_hours is not none %}{{ student.study_hours }} hrs{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Internal Assessment</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.internal_assessment is not none %}{{ student.internal_assessment }} / 30{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <small class="text-muted d-block mb-1 fs-8">Previous GPA</small>
+                        <h4 class="fw-bold text-dark mb-0">{% if student.previous_gpa is not none %}{{ student.previous_gpa }} / 4.0{% else %}N/A{% endif %}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Prediction Card -->
+        <div class="custom-card p-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i>Performance Prediction Status</h5>
+
+            <div class="d-flex align-items-center gap-4 p-3 rounded-3 border mb-3 {% if student.prediction == 'Good' %}bg-success-subtle border-success-subtle{% elif student.prediction == 'Average' %}bg-warning-subtle border-warning-subtle{% elif student.prediction == 'Poor' %}bg-danger-subtle border-danger-subtle{% else %}bg-light{% endif %}">
+                <div class="fs-1">
+                    {% if student.prediction == 'Good' %}
+                        <i class="fa-solid fa-circle-check text-success"></i>
+                    {% elif student.prediction == 'Average' %}
+                        <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                    {% elif student.prediction == 'Poor' %}
+                        <i class="fa-solid fa-circle-xmark text-danger"></i>
+                    {% else %}
+                        <i class="fa-solid fa-hourglass-start text-muted"></i>
+                    {% endif %}
+                </div>
+                <div>
+                    <span class="text-uppercase tracking-wider fs-8 fw-semibold text-muted">Predicted Category</span>
+                    <h3 class="fw-bold mb-0">
+                        {% if student.prediction %}
+                            {{ student.prediction }} Performance
+                        {% else %}
+                            Pending Evaluation
+                        {% endif %}
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Recommendation Section -->
+            {% if student.recommendation %}
+            <div class="p-3 bg-light rounded-3 border">
+                <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-lightbulb me-1"></i> AI Recommendation</h6>
+                <p class="text-secondary fs-7 mb-0">{{ student.recommendation }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right Column: Profile Summary -->
+    <div class="col-lg-4">
+        <div class="custom-card p-4 mb-4">
+            <div class="text-center py-2">
+                <div class="avatar-lg bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; font-size: 2rem;">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h5 class="fw-bold mb-1">{{ student.student_name }}</h5>
+                <span class="badge bg-light text-dark border">{{ student.roll_number }}</span>
+            </div>
+            <hr class="my-3 border-light">
+            <div class="fs-7">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Course:</span>
+                    <span class="fw-semibold">{{ student.course }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Semester:</span>
+                    <span class="fw-semibold">{{ student.semester }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Participation:</span>
+                    <span class="fw-semibold">{% if student.participation is not none %}{{ student.participation }} / 100{% else %}N/A{% endif %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

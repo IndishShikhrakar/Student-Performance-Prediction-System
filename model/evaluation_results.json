@@ -1,0 +1,66 @@
+{
+    "test_set_size": 100,
+    "train_set_size": 400,
+    "random_state": 42,
+    "overall_metrics": {
+        "accuracy": 0.76,
+        "accuracy_percentage": 76.0,
+        "macro_precision": 0.6441,
+        "macro_precision_percentage": 64.41,
+        "macro_recall": 0.6003,
+        "macro_recall_percentage": 60.03,
+        "macro_f1_score": 0.6193,
+        "macro_f1_percentage": 61.93
+    },
+    "per_class_metrics": {
+        "Good": {
+            "precision": 0.619,
+            "recall": 0.5417,
+            "f1_score": 0.5778,
+            "support": 24
+        },
+        "Average": {
+            "precision": 0.8133,
+            "recall": 0.8592,
+            "f1_score": 0.8356,
+            "support": 71
+        },
+        "Poor": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1_score": 0.4444,
+            "support": 5
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "Good",
+            "Average",
+            "Poor"
+        ],
+        "matrix": [
+            [
+                13,
+                11,
+                0
+            ],
+            [
+                8,
+                61,
+                2
+            ],
+            [
+                0,
+                3,
+                2
+            ]
+        ],
+        "rows_description": "True Labels (Good, Average, Poor)",
+        "columns_description": "Predicted Labels (Good, Average, Poor)"
+    },
+    "test_class_support": {
+        "Good": 24,
+        "Average": 71,
+        "Poor": 5
+    }
+}

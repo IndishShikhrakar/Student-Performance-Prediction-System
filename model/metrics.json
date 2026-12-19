@@ -1,0 +1,52 @@
+{
+    "test_size": 100,
+    "train_size": 400,
+    "accuracy": 0.79,
+    "precision_macro": 0.6865,
+    "recall_macro": 0.6029,
+    "f1_macro": 0.6254,
+    "confusion_matrix": {
+        "labels": [
+            "Good",
+            "Average",
+            "Poor"
+        ],
+        "matrix": [
+            [
+                12,
+                13,
+                0
+            ],
+            [
+                2,
+                65,
+                3
+            ],
+            [
+                0,
+                3,
+                2
+            ]
+        ]
+    },
+    "per_class_metrics": {
+        "Good": {
+            "precision": 0.8571,
+            "recall": 0.48,
+            "f1_score": 0.6154,
+            "support": 25
+        },
+        "Average": {
+            "precision": 0.8025,
+            "recall": 0.9286,
+            "f1_score": 0.8609,
+            "support": 70
+        },
+        "Poor": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1_score": 0.4,
+            "support": 5
+        }
+    }
+}

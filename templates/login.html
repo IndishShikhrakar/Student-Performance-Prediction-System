@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Student Performance Prediction System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75 py-5">
+    <div class="col-md-6 col-lg-5 col-xl-4">
+        <div class="card login-card p-4 p-sm-5 border-0">
+            <div class="text-center mb-4">
+                <div class="login-header-icon mb-3">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="fw-bold tracking-tight text-dark mb-1">Welcome Back</h3>
+                <p class="text-muted fs-7">Login to access your performance portal</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold fs-7 text-secondary">Username / Roll No</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                        <input type="text" class="form-control bg-light border-start-0 ps-0" id="username" name="username" placeholder="e.g. admin or stu001" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold fs-7 text-secondary">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                        <input type="password" class="form-control bg-light border-start-0 ps-0" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 rounded-3 py-2 fw-semibold shadow-sm mb-3">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i> Log In
+                </button>
+            </form>
+
+            <hr class="my-4 border-light">
+
+            <div class="bg-light p-3 rounded-3 border">
+                <h6 class="fw-bold fs-8 text-uppercase text-muted mb-2"><i class="fa-solid fa-key me-1 text-primary"></i> Demo Login Credentials</h6>
+                <div class="d-flex justify-content-between align-items-center mb-1 fs-8">
+                    <span><strong>Admin/Teacher:</strong> admin</span>
+                    <span class="badge bg-secondary">Pass: admin123</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center fs-8">
+                    <span><strong>Student:</strong> stu001, stu002, etc.</span>
+                    <span class="badge bg-secondary">Pass: student123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
